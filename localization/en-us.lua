@@ -1042,12 +1042,14 @@ return {
             ach_fnaf_bbrun = "Win a run with Balloon Boy",
             ach_fnaf_itemdiscover = "Discover all Item Cards",
             ach_fnaf_montysmash = "Get Montgomery Gator to X2 Mult",
+            ach_fnaf_stealtheguitar = "Steal R.Bonnie's Guitar",
         },
         achievement_names={
             ach_fnaf_fazlegend = "Classic",
             ach_fnaf_bbrun = "Enragement child",
             ach_fnaf_itemdiscover = "Night of Frights",
             ach_fnaf_montysmash = "Rock and Roll",
+            ach_fnaf_stealtheguitar = "Literal Petty Theft",
         },
     }
 }
