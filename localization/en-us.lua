@@ -705,7 +705,10 @@ return {
             },
 
             j_fnaf_darkrabbit = {
-                name = "The Entity (M.X.E.S.)",
+                name = {
+                    "The Entity",
+                    "(M.X.E.S.)",
+                },
                 text = {
                     "This Joker gains {C:chips}+#2#{} Chips",
                     "per scoring {C:tarot}#3#{} played",
@@ -721,10 +724,31 @@ return {
 
             j_fnaf_dreadbear = {
                 name = "Dreadbear",
-                text = {
+                 text = {
                     "{C:attention}Destroyed Cards{} have a",
                     "{C:green}#1# in #2#{} chance",
                     "to be {C:attention}resurrected",
+                },
+            },
+
+            j_fnaf_daycare = {
+                name = {
+                    "Daycare Attendant",
+                    "(Sun & Moon)",
+                },
+                text = {
+                    "{C:chips}#2#{} Chips, {C:mult}#1#{} Mult",
+                    "(changes after each round)",
+                },
+            },
+
+            j_fnaf_daycare_fixed = {
+                name = {
+                    "Daycare Attendant",
+                    "(Eclipse)",
+                },
+                text = {
+                    "{C:chips}#2#{} Chips, {C:mult}#1#{} Mult",
                 },
             },
 

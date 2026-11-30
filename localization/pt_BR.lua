@@ -721,6 +721,27 @@ return {
                 },
             },
 
+            j_fnaf_daycare = {
+                name = {
+                    "Daycare Attendant",
+                    "(Sun & Moon)",
+                },
+                text = {
+                    "{C:chips}#2#{} Fichas, {C:mult}#1#{} Multi",
+                    "(Troca depois de cada round)",
+                },
+            },
+
+            j_fnaf_daycare_fixed = {
+                name = {
+                    "Daycare Attendant",
+                    "(Eclipse)",
+                },
+                text = {
+                    "{C:chips}+#2#{} Fichas, {C:mult}+#1#{} Multi",
+                },
+            },
+
             j_fnaf_dreadbear = {
                 name = "Dreadbear",
                 text = {

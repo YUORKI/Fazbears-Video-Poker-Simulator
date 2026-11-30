@@ -1930,7 +1930,7 @@ SMODS.Joker {
     key = "darkrabbit",
     atlas = 'Joker2',
     pos = { x = 4, y = 0 },
-    soul_pos = { x = 9, y = 0 },
+    soul_pos = { x = 9, y = 1 },
     blueprint_compat = true,
     perishable_compat = false,
     rarity = 2,
@@ -1981,7 +1981,7 @@ SMODS.Joker {
         card.children.floating_sprite:set_sprite_pos({x=6, y= 0})
     end,
     remove_from_deck = function(self, card, from_debuff)
-        card.children.floating_sprite:set_sprite_pos({x=9, y= 0})
+        card.children.floating_sprite:set_sprite_pos({x=9, y= 1})
     end,
     in_pool = function(self, args)
         for _, playing_card in ipairs(G.playing_cards or {}) do
@@ -2047,6 +2047,79 @@ SMODS.Joker {
 
             end
 
+        end
+    end,
+}
+
+SMODS.Joker {
+    key = 'daycare',
+    atlas = 'Joker2',
+    pos = { x = 7, y = 0 },
+    rarity = 1,
+    cost = 3,
+
+    eternal_compat = false,
+
+    fnaf_type = "Animatronic", -- Type of Card
+    fnaf_broken = true, -- Fixable or Not
+
+    config = { extra = { mode = true, plus = 20, minus = -5, mult = -5, chips = 20 }, },
+    loc_vars = function(self, info_queue, card)
+        info_type(self, info_queue, card)
+        return { vars = { card.ability.extra.mult, card.ability.extra.chips } }
+    end,
+    calculate = function(self, card, context)
+        local mult_daycare = card.ability.extra.mult
+        local chip_daycare = card.ability.extra.chips
+
+        if context.end_of_round and not context.blueprint and context.main_eval then
+            card.ability.extra.mode = not card.ability.extra.mode
+
+            if(card.ability.extra.mode == true) then
+                chip_daycare, mult_daycare = card.ability.extra.plus, card.ability.extra.minus
+                card.ability.extra.chips, card.ability.extra.mult = card.ability.extra.plus, card.ability.extra.minus
+                card.children.center:set_sprite_pos({x=7, y= 0})
+            else
+                chip_daycare, mult_daycare = card.ability.extra.minus, card.ability.extra.plus
+                card.ability.extra.chips, card.ability.extra.mult = card.ability.extra.minus, card.ability.extra.plus
+                card.children.center:set_sprite_pos({x=8, y= 0})
+            end
+        end
+        if context.joker_main then
+            return {
+                chips = chip_daycare,
+                mult = mult_daycare
+            }
+        end
+    end,
+    remove_from_deck = function(self, card, from_debuff)
+        card.children.center:set_sprite_pos({x=7, y= 0})
+    end,
+}
+
+SMODS.Joker {
+    key = 'daycare_fixed',
+    atlas = 'Joker2',
+    pos = { x = 9, y = 0 },
+    rarity = 2,
+    cost = 5,
+
+    eternal_compat = false,
+
+    fnaf_type = "Animatronic", -- Type of Card
+    fnaf_broken = false, -- Fixable or Not
+
+    config = { extra = { mult = 25, chips = 25 }, },
+    loc_vars = function(self, info_queue, card)
+        info_type(self, info_queue, card)
+        return { vars = { card.ability.extra.mult, card.ability.extra.chips } }
+    end,
+    calculate = function(self, card, context)
+        if context.joker_main then
+            return {
+                chips = card.ability.extra.chips,
+                mult = card.ability.extra.mult
+            }
         end
     end,
 }
