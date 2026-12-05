@@ -1818,7 +1818,7 @@ SMODS.Joker {
     fnaf_type = "Animatronic", -- Type of Card
     fnaf_broken = false, -- Fixable or Not
 
-    config = { extra = { mult_gain = 5, mult = 0 }, },
+    config = { extra = { mult_gain = 5, mult = 5 }, },
     loc_vars = function(self, info_queue, card)
         info_type(self, info_queue, card)
         return { vars = { card.ability.extra.mult_gain, card.ability.extra.mult } }

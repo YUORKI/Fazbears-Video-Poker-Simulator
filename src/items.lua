@@ -40,7 +40,7 @@ SMODS.Consumable{
     set = 'fnaf_item',
     atlas = 'TarotFnaf',
     pos = {x = 4, y = 1},
-    config = { max_highlighted = 2, mod_conv = 'm_fnaf_pizza' },
+    config = { max_highlighted = 1, mod_conv = 'm_fnaf_pizza' },
     loc_vars = function(self, info_queue, card)
         info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.mod_conv]
         return { vars = { card.ability.max_highlighted, localize { type = 'name_text', set = 'Enhanced', key = card.ability.mod_conv } } }
@@ -292,7 +292,7 @@ SMODS.Consumable{
     set = 'fnaf_item',
     atlas = 'TarotFnaf',
     pos = {x = 5, y = 1},
-    cost = 1,
+    cost = 10,
     loc_vars = function(self, info_queue, card)
     end,
     use = function(self, card, area, copier)
@@ -303,6 +303,9 @@ SMODS.Consumable{
                 return true
             end
         end
+    end,
+    add_to_deck = function(self, card, from_debuff)
+        if not next(SMODS.find_card("j_fnaf_r_bonnie")) then check_for_unlock({ type = "stealtheguitar" }) end
     end,
     in_pool = function(self, args)
         return next(SMODS.find_card("j_fnaf_r_bonnie"))
